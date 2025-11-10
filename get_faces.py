@@ -36,9 +36,7 @@ transform = transforms.Compose(
 )
 
 
-def get_faces(path: str):
-    img = Image.open(path)
-
+def get_faces(img: Image.Image):
     boxes, probs = mtcnn.detect(img, landmarks=False)  # type: ignore
 
     if boxes is None:
@@ -51,7 +49,6 @@ def get_faces(path: str):
         x1, y1, x2, y2 = box
         face = img.crop((x1, y1, x2, y2))
         face_tensor = transform(face).unsqueeze(0).to(device)  # type: ignore
-
         with torch.no_grad():
             embedding = resnet(face_tensor).cpu().squeeze(0).numpy()
 
@@ -61,4 +58,5 @@ def get_faces(path: str):
 
 
 if __name__ == "__main__":
-    print(get_faces("./mer.jpeg"))
+    img = Image.open("./mer.jpeg")
+    print(get_faces(img))
