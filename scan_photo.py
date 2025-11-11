@@ -13,8 +13,7 @@ def scan_photo(path: str):
     size = os.path.getsize(path)
     img = Image.open(path)
     data = get_exif(path)
-    data["faces"] = get_faces(img)
-    data["faces_extractor_version"] = FACES_EXTRACTOR_VERSION
+    data["faces_extractor_version"] = 0
     data["width"] = img.width
     data["height"] = img.height
     data["size"] = size
