@@ -2,6 +2,7 @@ from datetime import datetime
 import sqlite3
 import os
 from config import LIBRARY_ROOT
+import calendar
 
 DB_FILE = os.path.join(LIBRARY_ROOT, "library.db")
 
@@ -57,6 +58,24 @@ def insert_photo(
     )
     con.commit()
     con.close()
+
+
+def select_photos(year: int, month: int):
+    last_day = calendar.monthrange(year, month)[1]
+    start = datetime(year, month, 1, 0, 0, 0)
+    end = datetime(year, month, last_day, 23, 59, 59)
+    con = sqlite3.connect(DB_FILE)
+    cur = con.cursor()
+    cur.execute(
+        """
+        SELECT * FROM photos
+        WHERE date_taken BETWEEN ? AND ?
+        """,
+        (start, end),
+    )
+    rows = cur.fetchall()
+    con.close()
+    return rows
 
 
 execute(

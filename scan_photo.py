@@ -2,8 +2,6 @@ import os
 from PIL import Image
 from pillow_heif import register_heif_opener
 from get_exif import get_exif
-from get_faces import get_faces
-from config import FACES_EXTRACTOR_VERSION
 
 
 register_heif_opener()
